@@ -1,0 +1,81 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+h1{
+    text-align: center;
+    color: #333;
+}
+.task-input{
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+#taskInput{
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+#buttonAdd{
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #ec10b5;
+    color: black;
+}
+button:hover{
+    background-color: #0056b3;
+}
+.task-list{
+    list-style: none;
+    padding: 0px;
+}
+.task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background-color: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .task-item.completed {
+            background-color: #e0e0e0;
+            text-decoration: line-through;
+        }
+        .task-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+        .task-item span {
+            flex: 1;
+        }
+        .task-item button.edit {
+            background-color: #ffc107;
+        }
+        .task-item button.edit:hover {
+            background-color: #e0a800;
+        }
+        .task-item button.delete {
+            background-color: #dc3545;
+        }
+        .task-item button.delete:hover {
+            background-color: #b02a37;
+        }
+        @media (max-width: 600px) {
+            .task-input {
+                flex-direction: column;
+            }
+            button {
+                width: 100%;
+            }
+        }

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <h1>Мини планировщик</h1>
+    <div class="task-input">
+        <input type="text" id="taskInput" placeholder="Enter a new task">
+        <button id="buttonAdd" onclick="addTask()">
+            Add
+        </button>
+    </div>
+    <ul class="task-list" id="taskList"></ul>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadTasks);
+
+        function loadTasks(){
+            const tasks= JSON.parse(localStorage.getItem('tasks'))|| [];
+            tasks.forEach(task=> renderTask(task));
+        }
+        function saveTasks(tasks){
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+        function addTask(){
+            const taskInput = document.getElementById('taskInput');
+            const text = taskInput.value.trim();
+            if (!text) return;
+
+            const task = {
+                id: Date.now(),
+                text: text,
+                completed: false
+            };
+
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            tasks.push(task);
+            saveTasks(tasks);
+            renderTask(task);
+            taskInput.value = '';
+        }
+//
+        function renderTask(task) {
+            const taskList = document.getElementById('taskList');
+            const li = document.createElement('li');
+            li.className = `task-item ${task.completed ? 'completed' : ''}`;
+            li.dataset.id = task.id;
+
+            li.innerHTML = `
+                <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})">
+                <span>${task.text}</span>
+                <button class="edit" onclick="editTask(${task.id})">Edit</button>
+                <button class="delete" onclick="deleteTask(${task.id})">Delete</button>
+            `;
+
+            taskList.appendChild(li);
+        }
+
+        function toggleTask(id) {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                saveTasks(tasks);
+                document.querySelector(`.task-item[data-id="${id}"]`).classList.toggle('completed');
+            }
+        }
+
+        function editTask(id) {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                const newText = prompt('Edit task:', task.text);
+                if (newText !== null && newText.trim() !== '') {
+                    task.text = newText.trim();
+                    saveTasks(tasks);
+                    document.querySelector(`.task-item[data-id="${id}"] span`).textContent = newText;
+                }
+            }
+        }
+
+        function deleteTask(id) {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const updatedTasks = tasks.filter(t => t.id !== id);
+            saveTasks(updatedTasks);
+            document.querySelector(`.task-item[data-id="${id}"]`).remove();
+        }
+
+        
+        document.getElementById('taskInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+    </script>
+</html>
+</body>
